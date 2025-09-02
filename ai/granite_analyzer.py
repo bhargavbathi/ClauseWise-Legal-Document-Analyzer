@@ -26,7 +26,7 @@ class GraniteAnalyzer:
         """Initialize Granite model for legal analysis."""
         # For now, use API-based approach or advanced rule-based analysis
         # This avoids heavy model loading issues
-        st.info("🏔️ Granite AI: Using advanced rule-based legal analysis")
+        # Removed st.info to avoid set_page_config conflict
         self.granite_pipeline = "rule_based_granite"  # Placeholder for advanced rules
     
     def _try_watsonx_api(self):

@@ -16,7 +16,7 @@ class ClauseSimplifier:
     
     def __init__(self):
         self.hf_api_token = os.getenv('HUGGINGFACE_API_TOKEN')
-        st.info("💡 Using rule-based simplification (cloud-optimized)")
+        # Removed st.info to avoid set_page_config conflict
         self.granite_analyzer = None
         self._initialize_model()
         self._try_load_granite()

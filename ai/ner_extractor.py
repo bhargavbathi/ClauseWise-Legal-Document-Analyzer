@@ -12,7 +12,7 @@ class NERExtractor:
     
     def __init__(self):
         self.legal_patterns = self._create_legal_patterns()
-        st.info("🏷️ Using regex-based entity extraction (cloud-optimized)")
+        # Removed st.info to avoid set_page_config conflict
     
     def _load_models(self):
         """Cloud-optimized - no heavy models needed."""

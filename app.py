@@ -3,6 +3,15 @@ ClauseWise: Legal Document Analyzer
 Main Streamlit application interface.
 """
 import streamlit as st
+
+# Must be first Streamlit command
+st.set_page_config(
+    page_title="ClauseWise - Legal Document Analyzer",
+    page_icon="⚖️",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
 import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
@@ -40,18 +49,10 @@ from ai.ner_extractor import NERExtractor
 from ai.document_classifier import DocumentClassifier
 from ai.watson_analyzer import WatsonAnalyzer
 from ai.granite_analyzer import GraniteAnalyzer
-import plotly.express as px
-import plotly.graph_objects as go
 from config import *
 
 def main():
     """Main application function."""
-    st.set_page_config(
-        page_title="ClauseWise - Legal Document Analyzer",
-        page_icon="⚖️",
-        layout="wide",
-        initial_sidebar_state="expanded"
-    )
     
     # Custom CSS for better styling
     st.markdown("""
