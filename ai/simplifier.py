@@ -1,12 +1,12 @@
 """
-AI-powered clause simplification using IBM Watson and Granite models.
+AI-powered clause simplification using rule-based methods and API fallbacks.
 """
 import os
-from typing import List, Dict, Any, Optional
-from transformers import pipeline, AutoTokenizer, AutoModelForSeq2SeqLM
-import streamlit as st
-from dotenv import load_dotenv
+import re
 import requests
+from typing import Dict, List, Any, Optional
+from dotenv import load_dotenv
+import streamlit as st
 
 load_dotenv()
 
@@ -15,35 +15,16 @@ class ClauseSimplifier:
     """Simplifies complex legal clauses into layman-friendly language."""
     
     def __init__(self):
-        self.simplification_model = None
-        self.tokenizer = None
-        self.hf_token = os.getenv('HUGGINGFACE_API_TOKEN')
+        self.hf_api_token = os.getenv('HUGGINGFACE_API_TOKEN')
+        st.info("💡 Using rule-based simplification (cloud-optimized)")
         self.granite_analyzer = None
-        self._load_models()
+        self._initialize_model()
         self._try_load_granite()
     
-    def _load_models(self):
-        """Load AI models for text simplification."""
-        try:
-            # Check if HuggingFace token is available for advanced models
-            if self.hf_token and self.hf_token != 'your_actual_hf_token_here':
-                st.success("✅ HuggingFace API token detected - using advanced models")
-                model_name = "facebook/bart-large-cnn"
-            else:
-                st.info("💡 Add HuggingFace API token to .env for enhanced models")
-                model_name = "facebook/bart-large-cnn"
-            
-            self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-            self.simplification_model = pipeline(
-                "summarization",
-                model=model_name,
-                tokenizer=self.tokenizer,
-                max_length=150,
-                min_length=30,
-                do_sample=False
-            )
-        except Exception as e:
-            st.warning(f"Could not load simplification model: {e}")
+    def _initialize_model(self):
+        """Cloud-optimized initialization without heavy models."""
+        # Skip heavy model loading for cloud deployment
+        pass
     
     def _try_load_granite(self):
         """Try to load Granite analyzer for advanced simplification."""
