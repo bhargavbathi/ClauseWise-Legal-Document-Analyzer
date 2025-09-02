@@ -6,14 +6,43 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 import pandas as pd
+import nltk
+import ssl
+
+# Download NLTK data for cloud deployment
+try:
+    _create_unverified_https_context = ssl._create_unverified_context
+except AttributeError:
+    pass
+else:
+    ssl._create_default_https_context = _create_unverified_https_context
+
+# Download required NLTK data
+@st.cache_resource
+def download_nltk_data():
+    try:
+        nltk.download('punkt', quiet=True)
+        nltk.download('punkt_tab', quiet=True)
+        nltk.download('stopwords', quiet=True)
+        nltk.download('wordnet', quiet=True)
+        return True
+    except Exception as e:
+        st.warning(f"NLTK download issue: {e}")
+        return False
+
+# Initialize NLTK data
+download_nltk_data()
+
 from utils.document_processor import DocumentProcessor
 from core.clause_analyzer import ClauseAnalyzer
 from ai.simplifier import ClauseSimplifier
-from ai.ner_extractor import LegalNERExtractor
+from ai.ner_extractor import NERExtractor
 from ai.document_classifier import DocumentClassifier
 from ai.watson_analyzer import WatsonAnalyzer
 from ai.granite_analyzer import GraniteAnalyzer
-
+import plotly.express as px
+import plotly.graph_objects as go
+from config import *
 
 def main():
     """Main application function."""
