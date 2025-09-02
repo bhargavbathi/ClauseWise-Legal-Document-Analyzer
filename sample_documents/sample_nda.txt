@@ -1,0 +1,39 @@
+NON-DISCLOSURE AGREEMENT
+
+This Non-Disclosure Agreement ("Agreement") is entered into on January 15, 2024, between TechCorp Inc., a Delaware corporation ("Disclosing Party"), and John Smith, an individual ("Receiving Party").
+
+WHEREAS, the Disclosing Party possesses certain proprietary and confidential information relating to software development and business strategies; and
+
+WHEREAS, the Receiving Party desires to receive such confidential information for the purpose of evaluating potential business opportunities;
+
+NOW, THEREFORE, in consideration of the mutual covenants contained herein, the parties agree as follows:
+
+1. CONFIDENTIAL INFORMATION
+The term "Confidential Information" shall mean all non-public, proprietary information disclosed by the Disclosing Party to the Receiving Party, including but not limited to technical data, trade secrets, know-how, research, product plans, products, services, customers, customer lists, markets, software, developments, inventions, processes, formulas, technology, designs, drawings, engineering, hardware configuration information, marketing, finances, or other business information.
+
+2. OBLIGATIONS OF RECEIVING PARTY
+The Receiving Party agrees to:
+a) Hold and maintain the Confidential Information in strict confidence;
+b) Not disclose the Confidential Information to any third parties without prior written consent;
+c) Use the Confidential Information solely for the purpose of evaluating potential business opportunities;
+d) Take reasonable precautions to protect the confidentiality of the information.
+
+3. TERM AND TERMINATION
+This Agreement shall remain in effect for a period of three (3) years from the date first written above, unless terminated earlier by mutual written consent of both parties. Upon termination, the Receiving Party shall return or destroy all Confidential Information.
+
+4. REMEDIES
+The Receiving Party acknowledges that any breach of this Agreement may cause irreparable harm to the Disclosing Party, for which monetary damages would be inadequate. Therefore, the Disclosing Party shall be entitled to seek injunctive relief and other equitable remedies.
+
+5. GOVERNING LAW
+This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict of laws principles.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the date first written above.
+
+TechCorp Inc.
+By: _________________________
+Name: Sarah Johnson
+Title: CEO
+
+John Smith
+_________________________
+Signature
