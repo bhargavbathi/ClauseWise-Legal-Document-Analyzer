@@ -1,5 +1,5 @@
 """
-Named Entity Recognition for legal documents using spaCy and custom patterns.
+Named Entity Recognition for legal documents using regex patterns.
 """
 import re
 from typing import List, Dict, Any, Set
@@ -8,16 +8,15 @@ import streamlit as st
 
 
 class LegalNERExtractor:
-    """Extracts legal entities from documents using NLP techniques."""
+    """Extracts legal entities from documents using regex patterns."""
     
     def __init__(self):
-        self.nlp = None
         self.legal_patterns = self._create_legal_patterns()
-        self._load_models()
+        st.info("🏷️ Using regex-based entity extraction (cloud-optimized)")
     
     def _load_models(self):
-        """Load spaCy model for NER."""
-        self.nlp = None  # Disable spaCy for now
+        """Cloud-optimized - no heavy models needed."""
+        pass
     
     def _create_legal_patterns(self) -> Dict[str, List[str]]:
         """Create regex patterns for legal entity extraction."""
@@ -48,7 +47,7 @@ class LegalNERExtractor:
             ]
         }
     
-    def extract_entities(self, text: str) -> Dict[str, List[Dict[str, Any]]]:
+    def extract_entities_with_spacy(self, text: str) -> Dict[str, List[Dict[str, Any]]]:
         """
         Extract all types of legal entities from text.
         
@@ -69,44 +68,8 @@ class LegalNERExtractor:
             'termination_clauses': []
         }
         
-        # Use spaCy for standard NER
-        if self.nlp:
-            entities.update(self._extract_spacy_entities(text))
-        
         # Use regex patterns for legal-specific entities
         entities.update(self._extract_pattern_entities(text))
-        
-        return entities
-    
-    def _extract_spacy_entities(self, text: str) -> Dict[str, List[Dict[str, Any]]]:
-        """Extract entities using spaCy NER."""
-        doc = self.nlp(text)
-        entities = {
-            'parties': [],
-            'dates': [],
-            'monetary_values': [],
-            'locations': [],
-            'organizations': []
-        }
-        
-        for ent in doc.ents:
-            entity_info = {
-                'text': ent.text,
-                'start': ent.start_char,
-                'end': ent.end_char,
-                'confidence': 1.0  # spaCy doesn't provide confidence scores
-            }
-            
-            if ent.label_ == 'PERSON':
-                entities['parties'].append(entity_info)
-            elif ent.label_ == 'DATE':
-                entities['dates'].append(entity_info)
-            elif ent.label_ == 'MONEY':
-                entities['monetary_values'].append(entity_info)
-            elif ent.label_ in ['GPE', 'LOC']:
-                entities['locations'].append(entity_info)
-            elif ent.label_ == 'ORG':
-                entities['organizations'].append(entity_info)
         
         return entities
     
