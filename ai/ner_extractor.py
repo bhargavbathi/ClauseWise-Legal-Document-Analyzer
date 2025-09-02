@@ -7,7 +7,7 @@ from datetime import datetime
 import streamlit as st
 
 
-class LegalNERExtractor:
+class NERExtractor:
     """Extracts legal entities from documents using regex patterns."""
     
     def __init__(self):
